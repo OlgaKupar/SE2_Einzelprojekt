@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-class GameResultServiceTests {
+class
+GameResultServiceTests {
 
     private lateinit var service: GameResultService
 
@@ -70,6 +71,26 @@ class GameResultServiceTests {
 
         assertEquals(gameResult2, res[1])
         assertEquals(2, res[1].id)
+    }
+
+    @Test
+    fun test_deleteGameResult_existingId_removesEntry() {
+        val gameResult = GameResult(0, "player1", 17, 15.3)
+        service.addGameResult(gameResult) // service assigns id=1
+
+        service.deleteGameResult(1)
+
+        assertEquals(emptyList<GameResult>(), service.getGameResults())
+    }
+
+    @Test
+    fun test_deleteGameResult_nonExistentId_listUnchanged() {
+        val gameResult = GameResult(0, "player1", 17, 15.3)
+        service.addGameResult(gameResult)
+
+        service.deleteGameResult(99)
+
+        assertEquals(1, service.getGameResults().size)
     }
 
 }
